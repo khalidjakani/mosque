@@ -1,0 +1,267 @@
+/* ── Design tokens · Taratil v5 ─────────────────────────────────────────────
+   Concept: a living manuscript. Warm paper and ink, lapis and saffron as the
+   two illumination colours, vermilion for the few things that are live.
+   Type: Readex Pro (interface), Reem Kufi (titles), Aref Ruqaa (the brand's
+   handwritten touch), Noto Naskh Arabic (hadith and long Naskh text). */
+:root {
+  --font-scale: 1;
+  --quran-scale: 1;
+
+  --font-ui: 'Readex Pro Variable', 'Readex Pro', system-ui, 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Reem Kufi Variable', 'Reem Kufi', 'Readex Pro Variable', sans-serif;
+  --font-hand: 'Aref Ruqaa', 'Noto Naskh Arabic', serif;
+  --font-naskh: 'Noto Naskh Arabic', 'Readex Pro Variable', serif;
+  --font-quran: 'Uthmanic Hafs', 'Noto Naskh Arabic', serif;
+
+  /* Illumination colours */
+  --lapis: #275f8c;
+  --saffron: #d9a032;
+  --vermilion: #c2412d;
+  --ink: #1d1b2c;
+
+  --primary: #275f8c;
+  --primary-strong: #1d4867;
+  --primary-soft: #e1e8ee;
+  --primary-ink: #173f5c;
+  --on-primary: #f5f9fc;
+  --accent: #8c5a0b;
+  --accent-bright: #d9a032;
+  --accent-soft: #f6e8c8;
+
+  --bg: #f4eee1;
+  --surface: #fffcf5;
+  --surface-2: #efe7d6;
+  --surface-3: #e5dac3;
+  --text: #1d1b2c;
+  --text-2: #48445a;
+  --text-3: #655f70;
+  --border: #e3d8c0;
+  --border-strong: #cfc1a2;
+  --danger: #b3261e;
+  --danger-soft: #f8e2dc;
+  --live: #c2412d;
+
+  /* Chrome that sits over content is always opaque. */
+  --chrome: #fffcf5;
+  --chrome-border: #e3d8c0;
+  /* The "ink" surfaces: hero cards, player, active nav. */
+  --deep: #1d1b2c;
+  --deep-2: #2a2840;
+  --on-deep: #f4eee1;
+  --on-deep-2: #bdb7c9;
+
+  --shadow-sm: 0 1px 0 rgba(29, 27, 44, 0.04), 0 1px 3px rgba(29, 27, 44, 0.06);
+  --shadow-md: 0 10px 24px -14px rgba(29, 27, 44, 0.28);
+  --shadow-lg: 0 28px 56px -24px rgba(29, 27, 44, 0.38);
+  --ring: 0 0 0 3px rgba(39, 95, 140, 0.3);
+
+  --paper: #fffaee;
+  --paper-ink: #1d1b2c;
+  --paper-frame: #d9b56a;
+  --verse-hl: rgba(217, 160, 50, 0.2);
+  --verse-hl-strong: rgba(217, 160, 50, 0.34);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .17 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-full: 999px;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --fast: 140ms;
+  --med: 240ms;
+  --slow: 420ms;
+
+  --sidebar-w: 272px;
+  --topbar-h: 60px;
+  --bottombar-h: 68px;
+  --mini-h: 70px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --content-w: 1240px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --primary: #8ab4da;
+  --primary-strong: #aecbe8;
+  --primary-soft: rgba(138, 180, 218, 0.16);
+  --primary-ink: #aecbe8;
+  --on-primary: #10222f;
+  --accent: #ebbb5e;
+  --accent-bright: #ebbb5e;
+  --accent-soft: rgba(235, 187, 94, 0.14);
+
+  --bg: #12111a;
+  --surface: #1a1925;
+  --surface-2: #232231;
+  --surface-3: #2d2c3d;
+  --text: #f3eee2;
+  --text-2: #c9c3b6;
+  --text-3: #a29c90;
+  --border: #2b2a39;
+  --border-strong: #3b3a4c;
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.12);
+  --live: #ff7a63;
+
+  --chrome: #1a1925;
+  --chrome-border: #2b2a39;
+  --deep: #232144;
+  --deep-2: #2e2b58;
+  --on-deep: #f3eee2;
+  --on-deep-2: #c2bdd6;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 28px 56px -20px rgba(0, 0, 0, 0.8);
+  --ring: 0 0 0 3px rgba(138, 180, 218, 0.4);
+
+  --paper: #1b1913;
+  --paper-ink: #efe7d3;
+  --paper-frame: #6b5a33;
+  --verse-hl: rgba(235, 187, 94, 0.16);
+  --verse-hl-strong: rgba(235, 187, 94, 0.28);
+
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: dark;
+}
+
+[data-theme='amoled'] {
+  --primary: #8fb9dc;
+  --primary-strong: #b2d0e9;
+  --primary-soft: rgba(143, 185, 220, 0.13);
+  --primary-ink: #b2d0e9;
+  --on-primary: #0e2130;
+  --accent: #f0c46a;
+  --accent-bright: #f0c46a;
+  --accent-soft: rgba(240, 196, 106, 0.12);
+
+  --bg: #000000;
+  --surface: #0b0b0f;
+  --surface-2: #131318;
+  --surface-3: #1c1c23;
+  --text: #efeadf;
+  --text-2: #bdb8ad;
+  --text-3: #959086;
+  --border: #1f1f27;
+  --border-strong: #2f2f39;
+  --danger: #ff8a7a;
+  --danger-soft: rgba(255, 138, 122, 0.1);
+  --live: #ff7a63;
+
+  --chrome: #000000;
+  --chrome-border: #1f1f27;
+  --deep: #12122a;
+  --deep-2: #1b1b3a;
+  --on-deep: #efeadf;
+  --on-deep-2: #b9b5cc;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: 0 0 0 1px #24242c;
+  --ring: 0 0 0 3px rgba(143, 185, 220, 0.4);
+
+  --paper: #000000;
+  --paper-ink: #e9e2cf;
+  --paper-frame: #4a3f25;
+  --verse-hl: rgba(240, 196, 106, 0.14);
+  --verse-hl-strong: rgba(240, 196, 106, 0.26);
+
+  --grain: none;
+
+  color-scheme: dark;
+}
+
+[data-shape='sharp'] {
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+}
+
+[data-shape='minimal'] {
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
+  --r-xl: 0;
+  --r-full: 0;
+}
+
+@font-face {
+  font-family: 'Uthmanic Hafs';
+  src: url('/fonts/UthmanicHafs.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* ── Accents (الإعدادات → المظهر → لون التطبيق). [data-accent] على <html>. */
+[data-accent='teal'] {
+  --primary: #0f6a66;
+  --primary-strong: #084e4b;
+  --primary-soft: #dfece9;
+  --primary-ink: #0b4b48;
+  --ring: 0 0 0 3px rgba(15, 106, 102, 0.3);
+}
+[data-accent='indigo'] {
+  --primary: #453d85;
+  --primary-strong: #2e2a5c;
+  --primary-soft: #e6e4ef;
+  --primary-ink: #2f2b5c;
+  --ring: 0 0 0 3px rgba(69, 61, 133, 0.3);
+}
+[data-accent='emerald'] {
+  --primary: #1e6f4f;
+  --primary-strong: #124b33;
+  --primary-soft: #e1ede7;
+  --primary-ink: #124b33;
+  --ring: 0 0 0 3px rgba(30, 111, 79, 0.3);
+}
+[data-accent='gold'] {
+  --primary: #8c5a0b;
+  --primary-strong: #5f3d06;
+  --primary-soft: #f3e8cd;
+  --primary-ink: #5f3d06;
+  --ring: 0 0 0 3px rgba(140, 90, 11, 0.3);
+}
+[data-theme='dark'][data-accent='teal'],
+[data-theme='amoled'][data-accent='teal'] {
+  --primary: #66cfc7;
+  --primary-strong: #97e0da;
+  --primary-soft: rgba(102, 207, 199, 0.15);
+  --primary-ink: #a9e6e0;
+  --on-primary: #052c2a;
+  --ring: 0 0 0 3px rgba(102, 207, 199, 0.4);
+}
+[data-theme='dark'][data-accent='indigo'],
+[data-theme='amoled'][data-accent='indigo'] {
+  --primary: #a9a5e4;
+  --primary-strong: #c8c5f2;
+  --primary-soft: rgba(169, 165, 228, 0.15);
+  --primary-ink: #c8c5f2;
+  --on-primary: #131033;
+  --ring: 0 0 0 3px rgba(169, 165, 228, 0.4);
+}
+[data-theme='dark'][data-accent='emerald'],
+[data-theme='amoled'][data-accent='emerald'] {
+  --primary: #6fd09c;
+  --primary-strong: #a3e5bd;
+  --primary-soft: rgba(111, 208, 156, 0.15);
+  --primary-ink: #abe7c1;
+  --on-primary: #062e1b;
+  --ring: 0 0 0 3px rgba(111, 208, 156, 0.4);
+}
+[data-theme='dark'][data-accent='gold'],
+[data-theme='amoled'][data-accent='gold'] {
+  --primary: #e6b23c;
+  --primary-strong: #f5d57e;
+  --primary-soft: rgba(230, 178, 60, 0.15);
+  --primary-ink: #f5d57e;
+  --on-primary: #382600;
+  --ring: 0 0 0 3px rgba(230, 178, 60, 0.4);
+}
